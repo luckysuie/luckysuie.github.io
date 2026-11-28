@@ -1,4 +1,5 @@
 import React from 'react'
+import CloudScene from './CloudScene'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Award, Cloud, Code2, Github,
   Linkedin, Mail, Menu, Server, ShieldCheck, Workflow, X, ExternalLink,
@@ -103,21 +104,33 @@ function DeliveryDiagram() {
   const stage = stages[selected]
   return <section className="delivery" aria-label="Interactive container delivery example">
     <div className="diagram-title"><Cloud size={20}/> Azure container delivery</div>
+    <CloudScene stage={selected} />
     <div className="stage-row">{stages.map(({ name, icon: Icon }, index) =>
       <button key={name} type="button" aria-pressed={selected === index} onClick={() => select(index)}>
         <Icon size={24}/><span>{name}</span>
       </button>)}</div>
-    <div className="stage-detail" aria-live="polite"><small>{stage.name.toUpperCase()}</small><h3>{stage.tool}</h3><p>{stage.detail}</p></div>
+    <div key={stage.name} className="stage-detail" aria-live="polite"><small>{stage.name.toUpperCase()}</small><h3>{stage.tool}</h3><p>{stage.detail}</p></div>
   </section>
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false)
   const closeMenu = () => setMenuOpen(false)
+  React.useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach(entry => {
+        entry.target.classList.add('arrived')
+        observer.unobserve(entry.target)
+      })
+    })
+    document.querySelectorAll('.project-card,.skill-card,.cert-card').forEach(card => observer.observe(card))
+    return () => observer.disconnect()
+  }, [])
 
   const navItems = [
     ['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'],
-    ['Experience', '#experience'], ['Contact', '#contact'],
+    ['Experience', '#experience'],
   ]
 
   return (
@@ -139,11 +152,11 @@ function App() {
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             <div className="availability"><span className="status-dot" /> Open to Cloud, DevOps & SRE roles</div>
-            <p className="hero-kicker">AZURE CLOUD ENGINEERING · INDIA</p>
-            <h1>{profile.name}<span className="accent">.</span></h1>
-            <h2>From infrastructure as code to production recovery.</h2>
+            <p className="hero-kicker">BASED IN INDIA</p>
+            <h1>Lakshmi<br/><em>Narayana Uda</em><span className="accent">.</span></h1>
+            <h2>Azure Cloud & DevOps Engineer</h2>
             <p className="hero-description">
-              I provision Azure environments with Terraform, build delivery pipelines for Java and .NET applications, and diagnose failures on AKS. My work connects the code that ships a release with the telemetry that explains what happens next.
+              I provision Azure environments with Terraform, build delivery pipelines for Java and .NET applications, and diagnose failures on AKS.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">Explore projects <ArrowRight size={17} /></a>
@@ -156,7 +169,7 @@ function App() {
             </div>
           </div>
           <DeliveryDiagram />
-          <a className="scroll-cue" href="#about"><ArrowDown size={15} /> Scroll to explore</a>
+
         </section>
 
         <section className="quick-stats">
@@ -171,7 +184,7 @@ function App() {
           <div className="projects-grid">
             {projects.map(project => (
               <article className="project-card" key={project.number}>
-                <div className="project-top"><span className="project-number">{project.number}</span><a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} repository`}><ArrowUpRight size={19} /></a></div>
+                <div className="project-top"><div className="project-art" aria-hidden="true">{React.createElement([Workflow, Boxes, Cloud, Code2, Server, Database][Number(project.number)-1], {size:36,strokeWidth:1.3})}</div><a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} repository`}><ArrowUpRight size={19} /></a></div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <div className="project-outcome"><ShieldCheck size={16} /><span>{project.outcome}</span></div>
