@@ -8,17 +8,19 @@ import {
 const profile = {
   name: 'Lakshmi Narayana Uda',
   role: 'Azure Cloud & DevOps Engineer',
-  email: 'your-email@example.com', // Replace with your public contact email
+  email: 'luckysiddi3255@gmail.com',
   github: 'https://github.com/luckysuie',
-  linkedin: 'https://www.linkedin.com/', // Replace with your LinkedIn profile URL
-  resume: '/Lakshmi-Narayana-Resume.pdf',
+  linkedin: 'https://www.linkedin.com/in/uda-lakshmi-narayana/',
+  resume: import.meta.env.BASE_URL + 'Lakshmi-Narayana-Resume.pdf',
 }
 
 const skills = [
-  { title: 'Cloud platforms', icon: Cloud, items: ['Microsoft Azure', 'AWS', 'Azure App Service', 'Azure Kubernetes Service', 'Azure Storage', 'Azure Key Vault'] },
-  { title: 'DevOps & CI/CD', icon: Workflow, items: ['Azure DevOps Pipelines', 'Jenkins', 'GitHub Actions', 'Argo CD', 'SonarQube', 'Trivy'] },
-  { title: 'Containers & IaC', icon: Boxes, items: ['Docker', 'Kubernetes', 'Terraform', 'Helm fundamentals', 'YAML', 'Git'] },
-  { title: 'Development & data', icon: Code2, items: ['Java / Spring Boot', '.NET fundamentals', 'Linux', 'SQL', 'Power BI', 'PowerShell fundamentals'] },
+  { title: 'Azure infrastructure', icon: Cloud, items: ['Azure VMs', 'VM Scale Sets', 'App Service', 'Azure SQL', 'Blob Storage', 'Azure Backup'] },
+  { title: 'Build & release', icon: Workflow, items: ['Azure DevOps', 'Jenkins', 'YAML pipelines', 'Maven', 'SonarCloud / SonarQube', 'Trivy'] },
+  { title: 'Containers & provisioning', icon: Boxes, items: ['Docker', 'Azure Container Registry', 'Kubernetes / AKS', 'Terraform', 'ARM templates', 'Azure CLI'] },
+  { title: 'Networking & identity', icon: ShieldCheck, items: ['VNets', 'NSGs', 'Private Endpoints', 'Microsoft Entra ID', 'RBAC', 'Key Vault'] },
+  { title: 'Monitoring & diagnostics', icon: ChartNoAxesCombined, items: ['Azure Monitor', 'Log Analytics', 'Application Insights', 'Alerts', 'Web App Log Stream'] },
+  { title: 'Application environments', icon: Server, items: ['Java / Spring Boot', '.NET', 'Linux', 'Windows Server', 'Git', 'GitHub'] },
 ]
 
 const projects = [
@@ -27,23 +29,23 @@ const projects = [
     title: 'Jenkins CI/CD for Java Spring Boot',
     description: 'Built a Jenkins pipeline to build a Spring Boot application with Maven, run code analysis, scan the container image and publish a Docker image.',
     tags: ['Jenkins', 'Maven', 'SonarQube', 'Docker', 'Trivy'],
-    outcome: 'Hands-on CI pipeline practice covering build, quality and container security stages.',
+    outcome: 'The pipeline makes code-quality findings and image vulnerabilities visible before a release reaches deployment.',
     link: 'https://github.com/luckysuie/Pipelines',
   },
   {
     number: '02',
     title: 'GitOps deployment with Argo CD and AKS',
-    description: 'Practised a Kubernetes delivery workflow using Jenkins, Argo CD and Azure Kubernetes Service, with supporting Azure services and monitoring.',
+    description: 'Explored a GitOps delivery workflow using Jenkins, Argo CD and Azure Kubernetes Service, with supporting Azure services and monitoring.',
     tags: ['Azure AKS', 'Argo CD', 'Jenkins', 'Key Vault', 'Azure SQL'],
-    outcome: 'Explored GitOps deployment patterns and application observability with Grafana and Prometheus.',
+    outcome: 'Used Prometheus and Grafana to explore workload observability alongside Git-driven delivery.',
     link: 'https://github.com/luckysuie/azurecloud-devops-projects',
   },
   {
     number: '03',
     title: 'Azure DevOps container pipeline',
-    description: 'Worked through a CI/CD workflow for a .NET application using Docker, Azure Container Registry and AKS, including vulnerability scanning.',
+    description: 'Packaged a .NET application as a Docker image and used Azure DevOps to publish it to ACR for deployment on AKS.',
     tags: ['Azure DevOps', 'ACR', 'Docker', 'AKS', 'Trivy'],
-    outcome: 'Practised container build, registry publishing, security scanning and Kubernetes deployment.',
+    outcome: 'Trivy adds an image inspection step before the workload reaches the cluster.',
     link: 'https://github.com/luckysuie/azurecloud-devops-projects',
   },
   {
@@ -59,33 +61,25 @@ const projects = [
     title: 'Java application on Azure App Service',
     description: 'Deployed and troubleshot a Java Spring Boot application on Azure App Service, with configuration and Key Vault integration practice.',
     tags: ['Azure App Service', 'Java 21', 'Spring Boot', 'Key Vault'],
-    outcome: 'Gained practical experience with application hosting, configuration and managed identity troubleshooting.',
+    outcome: 'Investigated managed identity and application settings when the hosted application needed access to secrets.',
     link: 'https://github.com/luckysuie/Java-springboot',
   },
   {
     number: '06',
     title: 'Terraform reusable infrastructure',
-    description: 'Practised organizing Terraform code into root configuration files and reusable modules for Azure resource provisioning.',
+    description: 'Separated Azure resource definitions into reusable Terraform modules and a root configuration.',
     tags: ['Terraform', 'Azure', 'Modules', 'Infrastructure as Code'],
-    outcome: 'Built familiarity with variables, outputs, providers and modular infrastructure structure.',
+    outcome: 'Variables supply environment-specific values while outputs expose the resources a dependent module needs.',
     link: 'https://github.com/luckysuie/azurecloud-devops-projects',
   },
 ]
 
-const experience = [
-  {
-    period: 'Jan 2023 — Present',
-    title: 'Team Lead & Training / Operations Coordinator',
-    company: 'NCPL',
-    details: 'Coordinate technical training operations, communicate with trainers and learners, track progress, support issue resolution and maintain operational reporting. Work with cloud and DevOps learning programmes and project follow-ups.',
-  },
-  {
-    period: 'Sep 2024 — Present',
-    title: 'HR Manager',
-    company: 'Void Solutions',
-    details: 'HR-focused experience included in a separate role context. Update this entry if your current resume uses different dates or title before publishing.',
-  },
-]
+const experience = [{
+  period: 'January 2023 — Present',
+  title: 'Azure Cloud & DevOps Engineer',
+  company: 'NCPL Consulting · India',
+  details: 'I manage Azure infrastructure across development, test, and production. I provision infrastructure with Terraform, maintain its remote state in Azure Blob Storage, and automate releases through Azure DevOps and Jenkins. When connectivity, permissions, or pod failures interrupt a release, I trace the failure across the pipeline and the platform, implement the correction, and document the cause.',
+}]
 
 function SectionHeading({ eyebrow, title, text }) {
   return (
@@ -95,6 +89,26 @@ function SectionHeading({ eyebrow, title, text }) {
       {text && <p>{text}</p>}
     </div>
   )
+}
+
+const stages = [
+  { name: 'Build', icon: Code2, tool: 'Azure Pipelines', detail: 'Compile the application and publish the build artifact.' },
+  { name: 'Scan', icon: ShieldCheck, tool: 'Trivy', detail: 'Inspect the container image for known vulnerabilities before release.' },
+  { name: 'Publish', icon: Boxes, tool: 'Azure Container Registry', detail: 'Push the tagged image to the registry for deployment.' },
+  { name: 'Deploy', icon: Cloud, tool: 'Azure Kubernetes Service', detail: 'Roll out the image and inspect pod events, readiness, and logs.' },
+]
+
+function DeliveryDiagram() {
+  const [selected, select] = React.useState(0)
+  const stage = stages[selected]
+  return <section className="delivery" aria-label="Interactive container delivery example">
+    <div className="diagram-title"><Cloud size={20}/> Azure container delivery</div>
+    <div className="stage-row">{stages.map(({ name, icon: Icon }, index) =>
+      <button key={name} type="button" aria-pressed={selected === index} onClick={() => select(index)}>
+        <Icon size={24}/><span>{name}</span>
+      </button>)}</div>
+    <div className="stage-detail" aria-live="polite"><small>{stage.name.toUpperCase()}</small><h3>{stage.tool}</h3><p>{stage.detail}</p></div>
+  </section>
 }
 
 function App() {
@@ -112,10 +126,10 @@ function App() {
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Go to home">
           <span className="brand-mark">LN</span><span>lakshmi<span className="brand-dot">.</span></span>
         </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="navigation">
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+        <nav id="navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>
           {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-cta" href="#contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={15} /></a>
         </nav>
@@ -124,14 +138,12 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="availability"><span className="status-dot" /> Open to relevant opportunities</div>
-            <p className="hero-kicker">HELLO, I'M</p>
+            <div className="availability"><span className="status-dot" /> Open to Cloud, DevOps & SRE roles</div>
+            <p className="hero-kicker">AZURE CLOUD ENGINEERING · INDIA</p>
             <h1>{profile.name}<span className="accent">.</span></h1>
-            <h2>Building reliable cloud infrastructure &amp; delivery workflows.</h2>
+            <h2>From infrastructure as code to production recovery.</h2>
             <p className="hero-description">
-              {profile.role} with hands-on project experience across Azure, AWS, CI/CD,
-              containers and infrastructure automation — backed by 3+ years of
-              technical coordination and operations experience.
+              I provision Azure environments with Terraform, build delivery pipelines for Java and .NET applications, and diagnose failures on AKS. My work connects the code that ships a release with the telemetry that explains what happens next.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">Explore projects <ArrowRight size={17} /></a>
@@ -143,70 +155,19 @@ function App() {
               <a href={`mailto:${profile.email}`}><Mail size={17} /> Email</a>
             </div>
           </div>
-          <div className="hero-visual" aria-label="Cloud and DevOps illustration">
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <div className="visual-glow" />
-            <div className="terminal-card">
-              <div className="terminal-top"><span /><span /><span /><small>cloud-workflow.sh</small></div>
-              <div className="terminal-body">
-                <p><i>$</i> git push origin main</p>
-                <p className="muted-line">→ Triggering CI pipeline...</p>
-                <p><i>✓</i> Build completed</p>
-                <p><i>✓</i> Image scanned</p>
-                <p><i>✓</i> Deploying to Kubernetes</p>
-                <p className="terminal-ready">READY <span>●</span></p>
-              </div>
-            </div>
-            <div className="floating-icon cloud-icon"><Cloud size={27} /></div>
-            <div className="floating-icon code-icon"><Code2 size={25} /></div>
-            <div className="visual-caption"><span className="caption-line" /> CLOUD • AUTOMATION • DELIVERY</div>
-          </div>
+          <DeliveryDiagram />
           <a className="scroll-cue" href="#about"><ArrowDown size={15} /> Scroll to explore</a>
         </section>
 
         <section className="quick-stats">
-          <div><strong>3+ yrs</strong><span>Operations experience</span></div>
+          <div><strong>3+ yrs</strong><span>Cloud & DevOps experience</span></div>
           <div><strong>Azure</strong><span>Cloud platform focus</span></div>
-          <div><strong>CI/CD</strong><span>Build &amp; deployment practice</span></div>
-          <div><strong>GitOps</strong><span>Kubernetes delivery practice</span></div>
-        </section>
-
-        <section className="section-wrap content-section" id="about">
-          <SectionHeading eyebrow="01 / ABOUT ME" title="Cloud-minded. Process-driven." text="A practical mix of coordination experience, cloud learning and hands-on DevOps project work." />
-          <div className="about-grid">
-            <div className="about-main">
-              <p className="large-copy">I enjoy understanding how applications move from code to a reliable running environment.</p>
-              <p>My professional background includes more than three years in technical coordination and operations. Alongside that work, I have been building practical skills through Azure and DevOps projects — working with CI/CD pipelines, Docker, Kubernetes, Terraform and cloud services.</p>
-              <p>I value clear communication, structured troubleshooting, documentation and continuous learning. I am interested in opportunities where I can keep growing in cloud engineering, DevOps and site reliability practices.</p>
-            </div>
-            <div className="about-note">
-              <div className="note-icon"><BriefcaseBusiness size={22} /></div>
-              <h3>How I work</h3>
-              <ul>
-                <li>Break problems into practical steps</li>
-                <li>Document and communicate clearly</li>
-                <li>Automate repeatable delivery tasks</li>
-                <li>Keep learning through real projects</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="section-wrap content-section" id="skills">
-          <SectionHeading eyebrow="02 / TOOLKIT" title="Technologies I work with" text="A snapshot of the platforms and tools used in my learning and project work. Skill depth varies by technology." />
-          <div className="skills-grid">
-            {skills.map(({ title, icon: Icon, items }) => (
-              <article className="skill-card" key={title}>
-                <div className="skill-icon"><Icon size={21} /></div>
-                <h3>{title}</h3>
-                <div className="tag-list">{items.map(item => <span className="tag" key={item}>{item}</span>)}</div>
-              </article>
-            ))}
-          </div>
+          <div><strong>CI/CD</strong><span>Automated releases</span></div>
+          <div><strong>AKS</strong><span>Production troubleshooting</span></div>
         </section>
 
         <section className="section-wrap content-section" id="projects">
-          <SectionHeading eyebrow="03 / SELECTED WORK" title="Projects &amp; hands-on practice" text="Practical cloud and DevOps projects. Open the linked repositories to review available code and documentation." />
+          <SectionHeading eyebrow="SELECTED WORK" title="Selected engineering projects" text="Personal projects and hands-on labs covering build automation, cloud hosting, and Kubernetes delivery." />
           <div className="projects-grid">
             {projects.map(project => (
               <article className="project-card" key={project.number}>
@@ -225,8 +186,36 @@ function App() {
           </div>
         </section>
 
+        <section className="section-wrap content-section" id="about">
+          <SectionHeading eyebrow="ENGINEERING APPROACH" title="How I troubleshoot a release" />
+          <div className="about-grid"><div className="about-copy"><p>A release can pass its build and still fail when a pod pulls an image or an application reaches for a secret. I work across those boundaries, from container packaging and access controls to runtime diagnostics.</p><p>At NCPL Consulting, I use pipeline output, Kubernetes events, and Azure telemetry to narrow a failure to its source. I document the correction so the next engineer can recognize the same signal.</p></div><div className="about-note">
+              <div className="note-icon"><BriefcaseBusiness size={22} /></div>
+              <h3>How I work</h3>
+              <ul>
+                <li>Inspect pod events for image-pull failures and container restarts</li>
+                <li>Trace connectivity through DNS, subnets, and NSGs</li>
+                <li>Check managed identities and RBAC when access fails</li>
+                <li>Record the root cause and corrective action</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-wrap content-section" id="skills">
+          <SectionHeading eyebrow="TOOLKIT" title="Technologies I work with" text="The tools I use to provision infrastructure, release applications, and investigate production incidents." />
+          <div className="skills-grid">
+            {skills.map(({ title, icon: Icon, items }) => (
+              <article className="skill-card" key={title}>
+                <div className="skill-icon"><Icon size={21} /></div>
+                <h3>{title}</h3>
+                <div className="tag-list">{items.map(item => <span className="tag" key={item}>{item}</span>)}</div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="section-wrap content-section" id="experience">
-          <SectionHeading eyebrow="04 / EXPERIENCE" title="Professional experience" text="My career combines people coordination, operational ownership and technical learning." />
+          <SectionHeading eyebrow="EXPERIENCE" title="Professional experience" text="Cloud infrastructure, application delivery, and production support." />
           <div className="timeline">
             {experience.map((item, index) => (
               <article className="timeline-item" key={item.company}>
@@ -240,26 +229,29 @@ function App() {
               </article>
             ))}
           </div>
-          <p className="small-disclaimer">Please review the role titles and dates above against your latest resume before publishing. Remove any entry that does not belong on the version you share publicly.</p>
+          
         </section>
 
         <section className="section-wrap content-section" id="certifications">
-          <SectionHeading eyebrow="05 / LEARNING" title="Certifications &amp; continuous learning" text="Keep this section aligned with credentials you have actually earned." />
-          <div className="cert-card">
-            <div className="cert-icon"><Award size={23} /></div>
-            <div><h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3><p>Completed • Microsoft</p></div>
-            <span className="cert-status">Completed</span>
-          </div>
-          <div className="cert-card cert-muted">
-            <div className="cert-icon"><ChartNoAxesCombined size={23} /></div>
-            <div><h3>Further cloud &amp; DevOps learning</h3><p>Add verified certifications, badges and credential links here as you earn them.</p></div>
-            <span className="cert-status in-progress">Ongoing</span>
-          </div>
+          <SectionHeading eyebrow="LEARNING" title="Certifications &amp; continuous learning" text="Microsoft and GitHub credentials in cloud operations and software delivery." />
+          {[
+            ['Microsoft Certified: Azure Fundamentals', 'Microsoft'],
+            ['GitHub Foundations', 'GitHub'],
+            ['Microsoft Applied Skills', 'Deploy and configure Azure Monitor • Configure secure access to your workloads using Azure networking • Implement security through a pipeline using Azure DevOps • Secure storage for Azure Files and Azure Blob Storage'],
+            ['Get Started with Google Workspace Tools', 'Google Workspace skill badge'],
+          ].map(([title, description]) => (
+            <article className="cert-card" key={title}>
+              <div className="cert-icon"><Award size={23} /></div>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </article>
+          ))}
+          <h2>Education</h2>
+          <article className="cert-card"><div><h3>Bachelor’s degree in Computer Science</h3><p>Acharya Nagarjuna University · June 2017 – October 2020</p></div></article>
         </section>
 
         <section className="contact-section" id="contact">
           <div className="section-wrap contact-inner">
-            <span className="eyebrow">06 / GET IN TOUCH</span>
+            <span className="eyebrow">GET IN TOUCH</span>
             <h2>Let's build something<br /><span className="accent">reliable.</span></h2>
             <p>Interested in cloud, DevOps or SRE opportunities? I'd be happy to connect and discuss how my experience and project work could contribute.</p>
             <a className="button button-primary" href={`mailto:${profile.email}?subject=Opportunity%20for%20Lakshmi%20Narayana`}>Send me an email <Mail size={17} /></a>
